@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKKDream-Travel LLC - Full Interactive Course</title>
+<style>
+body{font-family:'Segoe UI',sans-serif;margin:0;background:#f4f9fa;}
+header{background:linear-gradient(90deg,#07689F,#40A8C4);color:#fff;padding:25px;text-align:center;}
+header img{width:180px;margin-bottom:10px;}
+.container{padding:20px;max-width:1000px;margin:auto;}
+.card{background:#fff;margin:20px 0;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+h2{color:#07689F;}
+.quiz-result{font-weight:bold;color:#07689F;margin-top:8px;}
+button{background:#07689F;color:#fff;border:none;padding:8px 16px;border-radius:5px;cursor:pointer;}
+#certificate{display:none;text-align:center;background:#fff;padding:40px;border-radius:12px;margin-top:20px;box-shadow:0 2px 6px rgba(0,0,0,0.15);}
+</style>
+</head>
+<body>
+<header>
+<img src='https://res.cloudinary.com/duhygs5ck/image/upload/v1764119800/chat/akkdream_logo_processed.png' alt='AKKDream Logo'>
+<h1>AKKDream-Travel LLC — Interactive Training Course</h1>
+</header>
+<div class='container'>
+<p>Welcome! Complete each module below to earn your Certificate of Completion.</p>
+<div id='progress'>Modules Completed: 0 / 8</div>
+<div id='modules'></div>
+<div id='certificate'>
+<h2>🎓 Certificate of Completion</h2>
+<p>Congratulations on completing the AKKDream‑Travel LLC Training Program!</p>
+<p><b>Date:</b> <span id='date'></span></p>
+<p style='color:#07689F;'>Unearth Your Own Adventure</p>
+</div>
+</div>
+<script>
+const modules=[
+{title:'1. Core Responsibilities',edu:'Learn client service, ethics, communication.',quiz:[['Key skill','empathy'],['Check policy before change','supplier'],['Finalize service by','follow']]},
+{title:'2. Supplier Access',edu:'Understand supplier portals like VAX, NCL, Disney.',quiz:[['Cruise portal','ncl'],['Equal commissions?','false'],['Stay updated via','webinar']]},
+{title:'3. Booking Workflows',edu:'Steps: Inquiry → Quote → Confirm → CRM entry.',quiz:[['Next after inquiry','quote'],['Record tool','traveljoy'],['Milestone','deposit']]},
+{title:'4. TravelJoy CRM',edu:'Manage all client info securely.',quiz:[['Purpose','track'],['Upload docs','traveljoy'],['Benefit','follow']]},
+{title:'5. Compliance',edu:'Respect GDPR and PCI rules for client data.',quiz:[['GDPR covers','data'],['Payment security','gateway'],['Do not','save']]},
+{title:'6. Marketing & Social Media',edu:'Promote AKKDream creatively online.',quiz:[['Visual platform','instagram'],['Post weekly','2'],['Hashtag goal','reach']]},
+{title:'7. Upselling & Retention',edu:'Enhance client experiences through value adds.',quiz:[['Goal','experience'],['Value add','insurance'],['Timing','planning']]},
+{title:'8. Continuing Education',edu:'Engage in lifelong learning via The Travel Institute.',quiz:[['Why learn','change'],['Certification','institute'],['Benefit','advice']]}
+];
+const container=document.getElementById('modules');
+modules.forEach((m,i)=>{
+const div=document.createElement('div');div.className='card';
+div.innerHTML=`<h2>${m.title}</h2><p>${m.edu}</p>${m.quiz.map((q,j)=>`<p>${q[0]}</p><input type='text' id='ans${i}-${j}' placeholder='Your answer'>`).join('')}<button onclick='submitQuiz(${i})'>Submit</button><p class='quiz-result' id='result${i}'></p>`;
+container.appendChild(div);
+});
+let completed=0;
+function submitQuiz(n){
+let score=0;modules[n].quiz.forEach((q,j)=>{const val=document.getElementById('ans'+n+'-'+j).value.toLowerCase();if(val.includes(q[1]))score++;});
+if(score>=Math.ceil(modules[n].quiz.length*0.6)){
+document.getElementById('result'+n).innerText=`✅ Passed (${score}/${modules[n].quiz.length})`;
+if(!localStorage.getItem('done'+n)){completed++;localStorage.setItem('done'+n,true);}
+}else{document.getElementById('result'+n).innerText=`❌ Try again (${score}/${modules[n].quiz.length})`;}
+document.getElementById('progress').innerText=`Modules Completed: ${completed}/8`;
+if(completed===8){showCert();}
+}
+function showCert(){
+document.getElementById('certificate').style.display='block';
+document.getElementById('date').innerText=new Date().toLocaleDateString();}
+</script>
+</body></html>
